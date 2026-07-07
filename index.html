@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recurring Alarms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔔 Recurring Alarms</h1>
+            <p class="subtitle">Set alarms as routines - daily, weekly, or custom intervals</p>
+        </header>
+
+        <main>
+            <!-- Create Alarm Form -->
+            <section class="card create-alarm-section">
+                <h2>Create New Alarm</h2>
+                <form id="alarmForm">
+                    <div class="form-group">
+                        <label for="alarmTitle">Alarm Title</label>
+                        <input type="text" id="alarmTitle" placeholder="e.g., Take medication, Water plants" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alarmTime">First Alarm Time</label>
+                        <input type="datetime-local" id="alarmTime" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="intervalType">Repeat</label>
+                            <select id="intervalType">
+                                <option value="days">Every X Days</option>
+                                <option value="weeks">Every X Weeks</option>
+                                <option value="weekdays">Weekdays Only</option>
+                                <option value="weekends">Weekends Only</option>
+                                <option value="custom">Custom Days</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="intervalValueGroup">
+                            <label for="intervalValue">Interval</label>
+                            <input type="number" id="intervalValue" min="1" value="14">
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="customDaysGroup" style="display: none;">
+                        <label>Select Days</label>
+                        <div class="day-selector">
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="0"> Sun
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="1"> Mon
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="2"> Tue
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="3"> Wed
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="4"> Thu
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="5"> Fri
+                            </label>
+                            <label class="day-checkbox">
+                                <input type="checkbox" name="customDay" value="6"> Sat
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Alarm</button>
+                </form>
+            </section>
+
+            <!-- Active Alarms List -->
+            <section class="card">
+                <h2>Your Alarms</h2>
+                <div id="alarmsList">
+                    <p class="empty-state">No alarms yet. Create your first recurring alarm above!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Alarm Notification Modal -->
+        <div id="notificationModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🔔 Alarm!</h2>
+                </div>
+                <div class="modal-body">
+                    <p id="notificationTitle"></p>
+                    <p id="notificationNext" class="next-info"></p>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="snoozeBtn">Snooze 5 min</button>
+                    <button class="btn btn-primary" id="dismissBtn">Dismiss</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
